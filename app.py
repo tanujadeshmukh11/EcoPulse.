@@ -214,9 +214,11 @@ create_database()
 # =========================================================
 @st.cache_resource
 def load_model():
-    model = tf.keras.models.load_model("models/waste_model.keras")
-    with open("models/classes.json", "r", encoding="utf-8") as file:
-        classes = json.load(file)
+    model = tf.keras.models.load_model("waste_model.keras")
+
+    with open("classes.json", "r") as f:
+        classes = json.load(f)
+
     return model, classes
 
 # =========================================================
